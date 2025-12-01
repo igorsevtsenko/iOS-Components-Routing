@@ -1,8 +1,18 @@
-//
-//  SecondFeatureComponnet.swift
-//  ArchitectureSample
-//
-//  Created by user on 01.12.2025.
-//
+import SwiftUI
+import Combine
 
-import Foundation
+struct SecondFeatureComponent: Component, View {
+    
+    let parent: FirstFeatureComponent
+    
+    @StateObject private var vm: SecondFeatureVM
+    
+    init(parent: FirstFeatureComponent) {
+        self.parent = parent
+        _vm = StateObject(wrappedValue: SecondFeatureVM(myRepository: parent.dependencies.myRepository))
+    }
+    
+    var body: some View {
+        SecondFeatureView(vm: vm)
+    }
+}

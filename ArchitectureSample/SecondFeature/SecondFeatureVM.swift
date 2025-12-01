@@ -1,17 +1,16 @@
 import Combine
 
 @MainActor
-public final class FirstFeatureVM: ObservableObject {
+public final class SecondFeatureVM: ObservableObject {
     
     let myRepository: MyRepository
-    
-    @Published var isToggled = false
     
     init(myRepository: MyRepository) {
         self.myRepository = myRepository
     }
     
-    func toggleViews() {
-        isToggled.toggle()
+    func changeRepoProp() {
+        myRepository.changeProp(to: Int.random(in: 0..<100).description)
+        print(myRepository.asd)
     }
 }

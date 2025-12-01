@@ -32,8 +32,8 @@
 		CEC0971A2EDDD3A9006EC131 = {
 			isa = PBXGroup;
 			children = (
-				CEC097252EDDD3A9006EC131 /* ArchitectureSample */,
 				CEC097242EDDD3A9006EC131 /* Products */,
+				CEC097252EDDD3A9006EC131 /* ArchitectureSample */,
 			);
 			sourceTree = "<group>";
 		};

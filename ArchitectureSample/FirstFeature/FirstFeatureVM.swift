@@ -1,8 +1,17 @@
-//
-//  FirstFeatureVM.swift
-//  ArchitectureSample
-//
-//  Created by user on 01.12.2025.
-//
+import Combine
 
-import Foundation
+@MainActor
+public final class FirstFeatureVM: ObservableObject {
+    
+    let myRepository: MyRepository
+    
+    @Published var isToggled = false
+    
+    init(myRepository: MyRepository) {
+        self.myRepository = myRepository
+    }
+    
+    func toggleViews() {
+        isToggled.toggle()
+    }
+}

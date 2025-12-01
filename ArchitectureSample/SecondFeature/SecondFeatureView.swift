@@ -1,29 +1,17 @@
 import SwiftUI
 
-enum FirstFeatureRouting {
-    case two
-    case three
-    case four
-}
-
-struct FirstFeatureView<RoutingView: View>: View {
+struct SecondFeatureView: View {
     
-    @StateObject private var vm: FirstFeatureVM
-    @ViewBuilder private let view: (FirstFeatureRouting) -> RoutingView
+    @StateObject private var vm: SecondFeatureVM
     
-    init(vm: FirstFeatureVM, view: @escaping ((FirstFeatureRouting) -> RoutingView)) {
+    init(vm: SecondFeatureVM) {
         _vm = StateObject(wrappedValue: vm)
-        self.view = view
     }
     
     var body: some View {
         VStack {
-            view(.two)
-            
-            if(vm.isToggled) {
-                view(.three)
-            } else {
-                view(.four)
+            Button("Change repo prop") {
+                vm.changeRepoProp()
             }
         }
     }

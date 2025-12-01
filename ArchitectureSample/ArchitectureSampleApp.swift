@@ -11,7 +11,7 @@ import SwiftUI
 struct ArchitectureSampleApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            FirstFeatureComponent()
         }
     }
 }
